@@ -14,6 +14,8 @@ tags:
 
 # DuckNet Research (0.1.0) — Perch 2
 
+The Vortex Project builds non-invasive, edge-first bioacoustic monitoring tools for animal sanctuaries, shelters, homesteads, and companion-pet environments — not industrial or factory-farm setups. All models run locally on Raspberry Pi 4 hardware as human-in-the-loop review aids over frozen Google Perch 2.0 embeddings.
+
 A provenance-locked binary `duck_vocalization_present` specialist head over frozen 1,536-dimensional Google Perch 2 embeddings. This is an **offline research prototype**, not a deployed field model.
 
 > **Status: public noncommercial research prototype; not deployed, not field-validated, and not a calibrated probability model.** There are **no explicit local negatives** for this lane yet, so local specificity is unmeasured. A threshold crossing is a candidate-ranking signal for human review only; it is not an occurrence, abundance, welfare, health, emotion, behavior, or identity claim.

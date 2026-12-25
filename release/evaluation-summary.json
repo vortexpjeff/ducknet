@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "release_id": "ducknet-research-0.1.0-perch2",
+  "status": "prototype_only_not_field_validation",
+  "threshold": 0.63,
+  "threshold_policy": "max F1 on validation partition only",
+  "combined_test": {
+    "macro_average_precision": 0.9871572389099281,
+    "macro_f1": 0.9375,
+    "per_class": {
+      "duck_vocalization_present": {
+        "average_precision": 0.9871572389099281,
+        "evaluated_samples": 464,
+        "f1": 0.9375,
+        "precision": 0.9782608695652174,
+        "recall": 0.9,
+        "support": 50
+      }
+    },
+    "samples": 464
+  },
+  "source_domain_diagnostics": {
+    "esc50_negative|test": {
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
+      "flagged": 0,
+      "max_score": 0.6112572521319755,
+      "mean_score": 0.1518516900771106,
+      "min_score": 0.03813424718187082,
+      "n": 289,
+      "negative": 289,
+      "positive": 0,
+      "recall": null,
+      "true_positive": 0
+    },
+    "esc50_negative|validation": {
+      "false_positive": 2,
+      "false_positive_rate": 0.007220216606498195,
+      "flagged": 2,
+      "max_score": 0.7568486637102073,
+      "mean_score": 0.1646347003341558,
+      "min_score": 0.03757363216627122,
+      "n": 277,
+      "negative": 277,
+      "positive": 0,
+      "recall": null,
+      "true_positive": 0
+    },
+    "fsd50k_negative|test": {
+      "false_positive": 1,
+      "false_positive_rate": 0.008,
+      "flagged": 1,
+      "max_score": 0.6595069798516245,
+      "mean_score": 0.14395521304733064,
+      "min_score": 0.03293309835150519,
+      "n": 125,
+      "negative": 125,
+      "positive": 0,
+      "recall": null,
+      "true_positive": 0
+    },
+    "fsd50k_negative|validation": {
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
+      "flagged": 0,
+      "max_score": 0.48654407068833805,
+      "mean_score": 0.12739114101821672,
+      "min_score": 0.03739067917788991,
+      "n": 87,
+      "negative": 87,
+      "positive": 0,
+      "recall": null,
+      "true_positive": 0
+    },
+    "inat_ducks|test": {
+      "false_positive": 0,
+      "false_positive_rate": null,
+      "flagged": 36,
+      "max_score": 0.9663658054032163,
+      "mean_score": 0.816054227896536,
+      "min_score": 0.42913626969013174,
+      "n": 41,
+      "negative": 0,
+      "positive": 41,
+      "recall": 0.8780487804878049,
+      "true_positive": 36
+    },
+    "inat_ducks|validation": {
+      "false_positive": 0,
+      "false_positive_rate": null,
+      "flagged": 32,
+      "max_score": 0.9487861511013046,
+      "mean_score": 0.8435305124777577,
+      "min_score": 0.3778890660039375,
+      "n": 34,
+      "negative": 0,
+      "positive": 34,
+      "recall": 0.9411764705882353,
+      "true_positive": 32
+    },
+    "local_private_field|test": {
+      "false_positive": 0,
+      "false_positive_rate": null,
+      "flagged": 9,
+      "max_score": 0.9534224425098892,
+      "mean_score": 0.8781029212060006,
+      "min_score": 0.7486281086783387,
+      "n": 9,
+      "negative": 0,
+      "positive": 9,
+      "recall": 1.0,
+      "true_positive": 9
+    },
+    "local_private_field|validation": {
+      "false_positive": 0,
+      "false_positive_rate": null,
+      "flagged": 5,
+      "max_score": 0.9551447740175931,
+      "mean_score": 0.8334437935417757,
+      "min_score": 0.5912469551524995,
+      "n": 6,
+      "negative": 0,
+      "positive": 6,
+      "recall": 0.8333333333333334,
+      "true_positive": 5
+    }
+  },
+  "local_confirmed_target_recall": {
+    "local_positive_counts": {
+      "spans": 61,
+      "recordings": 48,
+      "dates": 27
+    },
+    "local_test": {
+      "flagged": 9,
+      "samples": 9,
+      "recall": 1.0
+    },
+    "local_validation": {
+      "flagged": 5,
+      "samples": 6,
+      "recall": 0.8333333333333334
+    },
+    "note": "Combined test metrics include local positives; public test rows are not independent field estimates."
+  },
+  "caveats": [
+    "Local positives come from the 2026-12-24 human tag backfill; they are confirmed review tags, not independent new ear adjudications of each new lane.",
+    "There are no explicit local negatives for Dog/Duck/Goat yet; specificity is measured on public negatives only.",
+    "Duck and especially Goat local holdouts are very small; metrics are prototype evidence, not field validation.",
+    "Public clips are weakly labeled and center-cropped/padded to 5 s; do not use as deployment thresholds.",
+    "Model is an offline prototype; not imported into the listener, archive, or reviewed field lane."
+  ]
+}

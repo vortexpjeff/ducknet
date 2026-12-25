@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "release_id": "ducknet-research-0.1.0-perch2",
+  "release_kind": "public_noncommercial_research_prototype",
+  "source_repository": "https://github.com/vortexpjeff/ducknet",
+  "hub_repository": "TheVortexProject/ducknet-research-0.1.0-perch2",
+  "created_at": "2026-12-25T00:00:00+00:00",
+  "custody": {
+    "coordinates_included": false,
+    "exact_deployed_bundle_public": false,
+    "note": "Offline research prototype, not a deployed field bundle.",
+    "private_paths_included": false,
+    "source_audio_included": false,
+    "source_joblib_public": false,
+    "training_audio_included": false,
+    "uploader_identities_included": false
+  },
+  "model": {
+    "bundle_id": "d1accae9b5d739c3c39c0e15682fb533689c05e4586e1a0cb46bae669b6da0db",
+    "class_name": "duck_vocalization_present",
+    "deployed_threshold": null,
+    "deployment_status": "research prototype; not deployed",
+    "feature_dimension": 1536,
+    "logical_dataset_hash": "754a59a27ad847afd2c711e3ae130f2816a347afe3ed2e20bb7fec28db4b8f8e",
+    "research_threshold": 0.63,
+    "runtime_slug": "ducknet-research-candidate",
+    "source_artifact_sha256": "aa5b176e46f7a78edd50ed51e91987acd9858e5c787fb83311d051b1eb0c6568",
+    "training_manifest_jsonl_sha256": "d187547ccc4deb0000036907de3b487edc2fc45c0f0c56c36b406dc9d06732f2"
+  },
+  "bundle_files": {
+    "model_json_sha256": "3b6305c6a86a5969c6f3fa2a92db0ff4329a702e3f10b0a688c4a5f49dabee66",
+    "weights_npz_sha256": "e7012c9f8c5a6932f4dfe30c8482d333ffa4a23a12fec11cf7ca7a8d48867731",
+    "nested_inventory_sha256": "0cca3eaf7fd7186d27bd7e5ebc44f0d789678dca03ae119d9842253b2318072a"
+  },
+  "rights": {
+    "exact_training_manifest_public": false,
+    "license": "CC BY-NC-SA 4.0",
+    "perch_weights_included": false,
+    "public_audio_redistributed": false,
+    "rights_lane_counts": {
+      "core_releasable": 933,
+      "private_local": 61,
+      "research_noncommercial": 2000
+    }
+  },
+  "training_code_repository": "https://github.com/vortexpjeff/insectnet"
+}

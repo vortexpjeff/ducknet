@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "release_id": "ducknet-research-0.1.0-perch2",
+  "model_family": "DuckNet",
+  "version": "0.1.0",
+  "runtime_slug": "ducknet-research-candidate",
+  "class_name": "duck_vocalization_present",
+  "status": "offline_research_prototype_not_deployed",
+  "bundle_id": "d1accae9b5d739c3c39c0e15682fb533689c05e4586e1a0cb46bae669b6da0db",
+  "bundle_files": {
+    "model_json_sha256": "3b6305c6a86a5969c6f3fa2a92db0ff4329a702e3f10b0a688c4a5f49dabee66",
+    "weights_npz_sha256": "e7012c9f8c5a6932f4dfe30c8482d333ffa4a23a12fec11cf7ca7a8d48867731",
+    "nested_inventory_sha256": "0cca3eaf7fd7186d27bd7e5ebc44f0d789678dca03ae119d9842253b2318072a"
+  },
+  "feature_contract": {
+    "backbone": "Google Perch 2 CPU",
+    "dimension": 1536,
+    "input": "5 s, 32 kHz, mono, float32"
+  },
+  "threshold": 0.63,
+  "threshold_policy": "max F1 on validation partition only",
+  "deployed_field_threshold": null,
+  "deployment_status": "research prototype; not deployed, not field-validated, not calibrated",
+  "counts": {
+    "by_partition_label": {
+      "test:negative": 414,
+      "test:positive": 50,
+      "train:negative": 1893,
+      "train:positive": 233,
+      "validation:negative": 364,
+      "validation:positive": 40
+    },
+    "by_source_label": {
+      "esc50_negative:negative": 2000,
+      "fsd50k_negative:negative": 671,
+      "inat_ducks:positive": 262,
+      "local_private_field:positive": 61
+    },
+    "groups": 2212,
+    "labels": {
+      "negative": 2671,
+      "positive": 323
+    },
+    "rights_lanes": {
+      "core_releasable": 933,
+      "private_local": 61,
+      "research_noncommercial": 2000
+    },
+    "total_rows": 2994
+  },
+  "metrics": {
+    "test": {
+      "macro_average_precision": 0.9871572389099281,
+      "macro_f1": 0.9375,
+      "per_class": {
+        "duck_vocalization_present": {
+          "average_precision": 0.9871572389099281,
+          "evaluated_samples": 464,
+          "f1": 0.9375,
+          "precision": 0.9782608695652174,
+          "recall": 0.9,
+          "support": 50
+        }
+      },
+      "samples": 464
+    },
+    "validation": {
+      "macro_average_precision": 0.9782288285827958,
+      "macro_f1": 0.9367088607594937,
+      "per_class": {
+        "duck_vocalization_present": {
+          "average_precision": 0.9782288285827958,
+          "evaluated_samples": 404,
+          "f1": 0.9367088607594937,
+          "precision": 0.9487179487179487,
+          "recall": 0.925,
+          "support": 40
+        }
+      },
+      "samples": 404
+    }
+  },
+  "source_domain_diagnostics": {
+    "esc50_negative|test": {
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
+      "flagged": 0,
+      "max_score": 0.6112572521319755,
+      "mean_score": 0.1518516900771106,
+      "min_score": 0.03813424718187082,
+      "n": 289,
+      "negative": 289,
+      "positive": 0,
+      "recall": null,
+      "true_positive": 0
+    },
+    "esc50_negative|validation": {
+      "false_positive": 2,
+      "false_positive_rate": 0.007220216606498195,
+      "flagged": 2,
+      "max_score": 0.7568486637102073,
+      "mean_score": 0.1646347003341558,
+      "min_score": 0.03757363216627122,
+      "n": 277,
+      "negative": 277,
+      "positive": 0,
+      "recall": null,
+      "true_positive": 0
+    },
+    "fsd50k_negative|test": {
+      "false_positive": 1,
+      "false_positive_rate": 0.008,
+      "flagged": 1,
+      "max_score": 0.6595069798516245,
+      "mean_score": 0.14395521304733064,
+      "min_score": 0.03293309835150519,
+      "n": 125,
+      "negative": 125,
+      "positive": 0,
+      "recall": null,
+      "true_positive": 0
+    },
+    "fsd50k_negative|validation": {
+      "false_positive": 0,
+      "false_positive_rate": 0.0,
+      "flagged": 0,
+      "max_score": 0.48654407068833805,
+      "mean_score": 0.12739114101821672,
+      "min_score": 0.03739067917788991,
+      "n": 87,
+      "negative": 87,
+      "positive": 0,
+      "recall": null,
+      "true_positive": 0
+    },
+    "inat_ducks|test": {
+      "false_positive": 0,
+      "false_positive_rate": null,
+      "flagged": 36,
+      "max_score": 0.9663658054032163,
+      "mean_score": 0.816054227896536,
+      "min_score": 0.42913626969013174,
+      "n": 41,
+      "negative": 0,
+      "positive": 41,
+      "recall": 0.8780487804878049,
+      "true_positive": 36
+    },
+    "inat_ducks|validation": {
+      "false_positive": 0,
+      "false_positive_rate": null,
+      "flagged": 32,
+      "max_score": 0.9487861511013046,
+      "mean_score": 0.8435305124777577,
+      "min_score": 0.3778890660039375,
+      "n": 34,
+      "negative": 0,
+      "positive": 34,
+      "recall": 0.9411764705882353,
+      "true_positive": 32
+    },
+    "local_private_field|test": {
+      "false_positive": 0,
+      "false_positive_rate": null,
+      "flagged": 9,
+      "max_score": 0.9534224425098892,
+      "mean_score": 0.8781029212060006,
+      "min_score": 0.7486281086783387,
+      "n": 9,
+      "negative": 0,
+      "positive": 9,
+      "recall": 1.0,
+      "true_positive": 9
+    },
+    "local_private_field|validation": {
+      "false_positive": 0,
+      "false_positive_rate": null,
+      "flagged": 5,
+      "max_score": 0.9551447740175931,
+      "mean_score": 0.8334437935417757,
+      "min_score": 0.5912469551524995,
+      "n": 6,
+      "negative": 0,
+      "positive": 6,
+      "recall": 0.8333333333333334,
+      "true_positive": 5
+    }
+  },
+  "source_summary": [
+    {
+      "dataset": "esc50",
+      "name": "ESC-50",
+      "role": "2,000 environmental and animal-sound clips as negatives.",
+      "rows": 2000,
+      "positive": 0,
+      "negative": 2000,
+      "groups": 1524,
+      "partitions": {
+        "train": 1434,
+        "validation": 277,
+        "test": 289
+      },
+      "rights_lane": "research_noncommercial",
+      "license": "CC BY-NC 3.0",
+      "citation": "Piczak, K. J. (2015). ESC: Dataset for Environmental Sound Classification. In Proceedings of the 23rd ACM International Conference on Multimedia (pp. 1015–1018). ACM. https://doi.org/10.1145/2733373.2806390"
+    },
+    {
+      "dataset": "fsd50k",
+      "name": "FSD50K",
+      "role": "671 clips as negatives, including dog/bark and non-dog clips; only CC0/CC BY items admitted.",
+      "rows": 671,
+      "positive": 0,
+      "negative": 671,
+      "groups": 392,
+      "partitions": {
+        "train": 459,
+        "validation": 87,
+        "test": 125
+      },
+      "rights_lane": "core_releasable",
+      "license": "Dataset curation CC BY 4.0; item-level Freesound licenses vary; only CC0/CC BY items used",
+      "citation": "Fonseca, E., Favory, X., Pons, J., Font, F., & Serra, X. (2022). FSD50K: An Open Dataset of Human-Labeled Sound Events. IEEE/ACM Transactions on Audio, Speech, and Language Processing, 30, 829–852. https://doi.org/10.1109/TASLP.2021.3133208"
+    },
+    {
+      "dataset": "inat_ducks",
+      "name": "iNaturalist duck sound observations",
+      "role": "262 research-grade Mallard and Muscovy Duck sound observations as positives; observation-grouped partitions; per-observation CC0/CC BY only.",
+      "rows": 262,
+      "positive": 262,
+      "negative": 0,
+      "groups": 248,
+      "partitions": {
+        "train": 187,
+        "validation": 34,
+        "test": 41
+      },
+      "rights_lane": "core_releasable",
+      "license": "Per-observation CC0 or CC BY; no blanket dataset license",
+      "citation": "iNaturalist contributors (2026). Observation sound media accessed through the iNaturalist API, snapshot 2026-12-25: Mallard (Anas platyrhynchos) and Muscovy Duck (Cairina moschata). Per-observation CC0 or CC BY only. https://www.inaturalist.org"
+    },
+    {
+      "dataset": "local",
+      "name": "Private local acoustic research collection; location withheld",
+      "role": "Local positive field clips from the 2026-12-24 human tag backfill; grouped by source recording. No local negatives are included in this prototype.",
+      "rows": 61,
+      "positive": 61,
+      "negative": 0,
+      "groups": 48,
+      "partitions": {
+        "train": 46,
+        "validation": 6,
+        "test": 9
+      },
+      "rights_lane": "private_local",
+      "license": "Private local research material; no redistribution",
+      "citation": "The Vortex Project (2026). Private local acoustic research collection; location withheld. Human-reviewed acoustic curation decisions; audio and exact local manifests are not redistributed."
+    },
+    {
+      "dataset": "perch2",
+      "name": "Google Perch 2.0 feature backbone",
+      "role": "Frozen 1,536-dimensional feature backbone; weights not redistributed.",
+      "rows": null,
+      "rights_lane": "external_dependency_not_redistributed",
+      "citation": "van Merriënboer, B., Dumoulin, V., Hamer, J., Harrell, L., Burns, A., & Denton, T. (2025). Perch 2.0: The Bittern Lesson for Bioacoustics. arXiv:2508.04665. https://arxiv.org/abs/2508.04665"
+    }
+  ],
+  "source_groups_total": 2212,
+  "local_positive_counts": {
+    "spans": 61,
+    "recordings": 48,
+    "dates": 27
+  },
+  "logical_dataset_hash": "754a59a27ad847afd2c711e3ae130f2816a347afe3ed2e20bb7fec28db4b8f8e",
+  "training_manifest_jsonl_sha256": "d187547ccc4deb0000036907de3b487edc2fc45c0f0c56c36b406dc9d06732f2",
+  "source_artifact_sha256": "aa5b176e46f7a78edd50ed51e91987acd9858e5c787fb83311d051b1eb0c6568",
+  "source_artifact_public": false,
+  "bundle_serialization": "checked JSON metadata + NPZ numeric arrays (allow_pickle=False); no pickled object",
+  "safe_bundle_vs_joblib_max_abs_score_diff": 0.0,
+  "caveats": [
+    "Local positives come from the 2026-12-24 human tag backfill; they are confirmed review tags, not independent new ear adjudications of each new lane.",
+    "There are no explicit local negatives for Dog/Duck/Goat yet; specificity is measured on public negatives only.",
+    "Duck and especially Goat local holdouts are very small; metrics are prototype evidence, not field validation.",
+    "Public clips are weakly labeled and center-cropped/padded to 5 s; do not use as deployment thresholds.",
+    "Model is an offline prototype; not imported into the listener, archive, or reviewed field lane."
+  ],
+  "perch_model_tree_sha256": "3fb2d54b3e34534f1130052b25737e54bbb5ebfd340ec040d4510772b64c81ff"
+}

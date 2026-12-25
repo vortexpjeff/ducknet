@@ -1,0 +1,12 @@
+{
+  "active_release": "ducknet-research-0.1.0-perch2",
+  "birdnet_relationship": "separate_not_feature_source",
+  "canonical_hugging_face_repository": "TheVortexProject/ducknet-research-0.1.0-perch2",
+  "canonical_repository": "https://github.com/vortexpjeff/ducknet",
+  "feature_backbone": "Google Perch 2",
+  "feature_dimension": 1536,
+  "field_runtime_relationship": "research_prototype_not_deployed",
+  "historical_releases": [],
+  "model_family": "DuckNet",
+  "schema_version": 1
+}

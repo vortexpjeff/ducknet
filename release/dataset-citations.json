@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "release_id": "ducknet-research-0.1.0-perch2",
+  "note": "Dataset-level citation ledger for this research prototype. Roles describe use in this release; public source labels are not promoted to local field absence review.",
+  "sources": [
+    {
+      "name": "ESC-50",
+      "citation": "Piczak, K. J. (2015). ESC: Dataset for Environmental Sound Classification. In Proceedings of the 23rd ACM International Conference on Multimedia (pp. 1015–1018). ACM. https://doi.org/10.1145/2733373.2806390",
+      "doi": "10.1145/2733373.2806390",
+      "license": "CC BY-NC 3.0",
+      "url": "https://github.com/karolpiczak/ESC-50",
+      "rights_lane": "research_noncommercial",
+      "id": "esc50",
+      "role": "2,000 environmental and animal-sound clips as negatives.",
+      "rows_used": 2000,
+      "positives": 0,
+      "negatives": 2000
+    },
+    {
+      "name": "FSD50K",
+      "citation": "Fonseca, E., Favory, X., Pons, J., Font, F., & Serra, X. (2022). FSD50K: An Open Dataset of Human-Labeled Sound Events. IEEE/ACM Transactions on Audio, Speech, and Language Processing, 30, 829–852. https://doi.org/10.1109/TASLP.2021.3133208",
+      "dataset_doi": "10.5281/zenodo.4060432",
+      "license": "Dataset curation CC BY 4.0; item-level Freesound licenses vary; only CC0/CC BY items used",
+      "url": "https://doi.org/10.5281/zenodo.4060432",
+      "rights_lane": "core_releasable",
+      "id": "fsd50k",
+      "role": "671 clips as negatives, including dog/bark and non-dog clips; only CC0/CC BY items admitted.",
+      "rows_used": 671,
+      "positives": 0,
+      "negatives": 671
+    },
+    {
+      "name": "iNaturalist duck sound observations",
+      "citation": "iNaturalist contributors (2026). Observation sound media accessed through the iNaturalist API, snapshot 2026-12-25: Mallard (Anas platyrhynchos) and Muscovy Duck (Cairina moschata). Per-observation CC0 or CC BY only. https://www.inaturalist.org",
+      "license": "Per-observation CC0 or CC BY; no blanket dataset license",
+      "url": "https://www.inaturalist.org",
+      "rights_lane": "core_releasable",
+      "id": "inat_ducks",
+      "role": "262 research-grade Mallard and Muscovy Duck sound observations as positives; observation-grouped partitions; per-observation CC0/CC BY only.",
+      "rows_used": 262,
+      "positives": 262,
+      "negatives": 0
+    },
+    {
+      "name": "Private local acoustic research collection; location withheld",
+      "citation": "The Vortex Project (2026). Private local acoustic research collection; location withheld. Human-reviewed acoustic curation decisions; audio and exact local manifests are not redistributed.",
+      "license": "Private local research material; no redistribution",
+      "url": null,
+      "rights_lane": "private_local",
+      "id": "local",
+      "role": "Local positive field clips from the 2026-12-24 human tag backfill; grouped by source recording. No local negatives are included in this prototype.",
+      "rows_used": 61,
+      "positives": 61,
+      "negatives": 0,
+      "local_aggregate": {
+        "spans": 61,
+        "recordings": 48,
+        "dates": 27
+      }
+    },
+    {
+      "name": "Google Perch 2.0 feature backbone",
+      "citation": "van Merriënboer, B., Dumoulin, V., Hamer, J., Harrell, L., Burns, A., & Denton, T. (2025). Perch 2.0: The Bittern Lesson for Bioacoustics. arXiv:2508.04665. https://arxiv.org/abs/2508.04665",
+      "license": "Upstream Perch model terms apply; weights are not redistributed here",
+      "url": "https://arxiv.org/abs/2508.04665",
+      "rights_lane": "external_dependency_not_redistributed",
+      "id": "perch2",
+      "role": "Frozen 1,536-dimensional feature backbone; weights not redistributed.",
+      "rows_used": null,
+      "positives": null,
+      "negatives": null
+    }
+  ]
+}

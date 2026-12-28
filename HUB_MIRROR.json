@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "hub_repository": "TheVortexProject/ducknet-research-0.1.0-perch2",
-  "hub_commit": "1096e8adb82ccc238bf61bed278c3d32a77bedd2",
+  "hub_commit": "cb01564f2342d591c0ef7bda98e4ef99c8b2ee8e",
   "verified_bundle_id": "d1accae9b5d739c3c39c0e15682fb533689c05e4586e1a0cb46bae669b6da0db",
-  "hub_readme_sha256": "1cbe39011d9c6e16c261c09281eeb5ef7a23df759c712b6efc6f28a2716ec7b1",
+  "hub_readme_sha256": "5991deb62a1fd3abc8397b795c0421a7a6ce01b5b4d37b8d2d427af6c387755d",
   "verification": "citation/card/full-file mirror verified against Hugging Face Hub"
 }

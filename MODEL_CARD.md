@@ -16,9 +16,9 @@ tags:
 
 The Vortex Project builds non-invasive, edge-first bioacoustic monitoring tools for animal sanctuaries, shelters, homesteads, and companion-pet environments — not industrial or factory-farm setups. All models run locally on Raspberry Pi 4 hardware as human-in-the-loop review aids over frozen Google Perch 2.0 embeddings.
 
-A provenance-locked binary `duck_vocalization_present` specialist head over frozen 1,536-dimensional Google Perch 2 embeddings. This is an **active field probe** since 2026-12-28, deployed in the multi-head field listener alongside PigNet V4. It remains an uncalibrated research prototype, not a field-validated model.
+A provenance-locked binary `duck_vocalization_present` specialist head over frozen 1,536-dimensional Google Perch 2 embeddings. This is a **noncommercial research prototype** that was trialed as a field probe on 2026-12-28 and withdrawn the same day; it is **not currently deployed**. It remains an uncalibrated research prototype, not a field-validated model.
 
-> **Status: active noncommercial research field probe since 2026-12-28; not field-validated and not a calibrated probability model.** There are **no explicit local negatives** for this lane yet, so local specificity is unmeasured. A threshold crossing is a candidate-ranking signal for human review only; it is not an occurrence, abundance, welfare, health, emotion, behavior, or identity claim.
+> **Status: noncommercial research prototype, not currently deployed after a 2026-12-28 field probe trial was withdrawn; not field-validated and not a calibrated probability model.** There are **no explicit local negatives** for this lane yet, so local specificity is unmeasured. A threshold crossing is a candidate-ranking signal for human review only; it is not an occurrence, abundance, welfare, health, emotion, behavior, or identity claim.
 
 This repository publishes a safe JSON/NPZ research bundle, sanitized training and evaluation summaries, a dataset-level citation ledger, and checksum inventories. It contains no source audio, exact private training manifest rows, coordinates, private observation locations, uploader identities, credentials, private paths, or pickled model objects. The exact private training manifest and source joblib remain in private custody.
 
@@ -46,11 +46,11 @@ The logical dataset hash covers exact training-window identities, source familie
 | Input to DuckNet | one 1,536-dimensional Perch 2 embedding |
 | Output | uncalibrated ranking score for `duck_vocalization_present` |
 | Research threshold | `0.63` |
-| Deployed field threshold | **0.70** (field derivative `ducknet-0.1.0-field-probe`; same weights; active field probe since 2026-12-28; validation-selected, not calibrated) |
+| Field-probe threshold (withdrawn trial) | **0.70** (field derivative `ducknet-0.1.0-field-probe`; same weights; trialed 2026-12-28 and withdrawn; validation-selected, not calibrated) |
 | Serialization | checked JSON metadata plus NPZ numeric arrays (`allow_pickle=False`) |
 | Perch model-tree SHA-256 | `3fb2d54b3e34534f1130052b25737e54bbb5ebfd340ec040d4510772b64c81ff` |
 
-The Perch weights are not included. This head cannot score raw waveforms by itself. The research bundle threshold (0.63) was selected by maximum binary F1 on the validation partition only; it is not a calibrated probability. The deployed field probe uses a separate derivative bundle (same weights, model_slug `ducknet-0.1.0-field-probe`, threshold 0.70) because the 0.63 threshold produced borderline overnight false positives; both thresholds remain provisional and not calibrated on a prospective field block. No threshold was selected on the test partition.
+The Perch weights are not included. This head cannot score raw waveforms by itself. The research bundle threshold (0.63) was selected by maximum binary F1 on the validation partition only; it is not a calibrated probability. The 2026-12-28 field probe trial used a separate derivative bundle (same weights, model_slug `ducknet-0.1.0-field-probe`, threshold 0.70) because the 0.63 threshold produced borderline overnight false positives; that trial was withdrawn the same day and is not currently deployed. Both thresholds remain provisional and not calibrated on a prospective field block. No threshold was selected on the test partition.
 
 ## Training sources
 
@@ -129,7 +129,7 @@ Public-negative false-positive rates are measured against source labels and are 
 - Not a calibrated probability or a prevalence-adjusted detector.
 - Not evidence of duck presence, absence, abundance, welfare, health, emotion, valence, behavior, identity, age, sex, or breed.
 - Not a species classifier and not a calibrated or field-validated model.
-- Deployed in the field listener alongside PigNet V4 for review routing since 2026-12-28, but not validated across seasons, recorders, or sites.
+- Trialed in the field listener alongside PigNet V4 on 2026-12-28 and withdrawn the same day after unsatisfactory field precision; not validated across seasons, recorders, or sites.
 - Not trained to predict source-study context, valence, or welfare labels; those fields are provenance only.
 
 ## Known limits
@@ -141,7 +141,7 @@ Public-negative false-positive rates are measured against source labels and are 
 
 - Public clips are weakly labeled and center-cropped/padded to 5 seconds; public negative labels are source-declared controls, not reviewed local absences.
 - Local deployment is a review-routing system, not an autonomous ecological detector. Scores are uncalibrated ranking scores, not probabilities.
-- A research threshold selected on validation F1 is not interchangeable with stricter field operating points. The deployed field derivative uses threshold 0.70; local confirmed-duck recall at 0.70 is 57/61 including training rows, with no explicit local negatives yet.
+- A research threshold selected on validation F1 is not interchangeable with stricter field operating points. The withdrawn 2026-12-28 field trial used derivative threshold 0.70; local confirmed-duck recall at 0.70 is 57/61 including training rows, with no explicit local negatives yet.
 - Perch 2 weights are an external dependency and are not redistributed.
 
 ## Load the checked bundle
@@ -194,7 +194,7 @@ Machine-readable roles, rights lanes, DOIs, URLs, and row counts are in `release
 
 ## Suggested citation
 
-The Vortex Project (2026). *DuckNet Research (0.1.0) — Perch 2: a field-deployed multi-taxa bioacoustics research prototype* [Model]. Hugging Face. https://huggingface.co/TheVortexProject/ducknet-research-0.1.0-perch2
+The Vortex Project (2026). *DuckNet Research (0.1.0) — Perch 2: a noncommercial multi-taxa bioacoustics research prototype* [Model]. Hugging Face. https://huggingface.co/TheVortexProject/ducknet-research-0.1.0-perch2
 
 ## Source
 

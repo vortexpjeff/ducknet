@@ -29,6 +29,8 @@ Public release:          ducknet-research-0.1.0-perch2
 Internal model name:     DuckNet 0.1.0
 Runtime slug:            ducknet-research-candidate
 Bundle ID:               d1accae9b5d739c3c39c0e15682fb533689c05e4586e1a0cb46bae669b6da0db
+Field derivative bundle:  ducknet-0.1.0-field-probe (same weights; threshold 0.70)
+Field bundle ID:          733bfcd3576c754ab0319f49efd5937fdb4d1f25ea349f1dd1d1032fdc09cdf1
 Source joblib SHA-256:   aa5b176e46f7a78edd50ed51e91987acd9858e5c787fb83311d051b1eb0c6568
 Logical dataset hash:    754a59a27ad847afd2c711e3ae130f2816a347afe3ed2e20bb7fec28db4b8f8e
 Manifest JSONL SHA-256:  d187547ccc4deb0000036907de3b487edc2fc45c0f0c56c36b406dc9d06732f2
@@ -44,11 +46,11 @@ The logical dataset hash covers exact training-window identities, source familie
 | Input to DuckNet | one 1,536-dimensional Perch 2 embedding |
 | Output | uncalibrated ranking score for `duck_vocalization_present` |
 | Research threshold | `0.63` |
-| Deployed field threshold | **0.63** (active field probe since 2026-12-28; validation-selected, not calibrated) |
+| Deployed field threshold | **0.70** (field derivative `ducknet-0.1.0-field-probe`; same weights; active field probe since 2026-12-28; validation-selected, not calibrated) |
 | Serialization | checked JSON metadata plus NPZ numeric arrays (`allow_pickle=False`) |
 | Perch model-tree SHA-256 | `3fb2d54b3e34534f1130052b25737e54bbb5ebfd340ec040d4510772b64c81ff` |
 
-The Perch weights are not included. This head cannot score raw waveforms by itself. The threshold was selected by maximum binary F1 on the validation partition only; it is not a calibrated probability. It is now the event threshold for the deployed review-routing probe; it remains provisional and not calibrated on a prospective field block. No threshold was selected on the test partition.
+The Perch weights are not included. This head cannot score raw waveforms by itself. The research bundle threshold (0.63) was selected by maximum binary F1 on the validation partition only; it is not a calibrated probability. The deployed field probe uses a separate derivative bundle (same weights, model_slug `ducknet-0.1.0-field-probe`, threshold 0.70) because the 0.63 threshold produced borderline overnight false positives; both thresholds remain provisional and not calibrated on a prospective field block. No threshold was selected on the test partition.
 
 ## Training sources
 
@@ -139,7 +141,7 @@ Public-negative false-positive rates are measured against source labels and are 
 
 - Public clips are weakly labeled and center-cropped/padded to 5 seconds; public negative labels are source-declared controls, not reviewed local absences.
 - Local deployment is a review-routing system, not an autonomous ecological detector. Scores are uncalibrated ranking scores, not probabilities.
-- A research threshold selected on validation F1 is not interchangeable with stricter field operating points.
+- A research threshold selected on validation F1 is not interchangeable with stricter field operating points. The deployed field derivative uses threshold 0.70; local confirmed-duck recall at 0.70 is 57/61 including training rows, with no explicit local negatives yet.
 - Perch 2 weights are an external dependency and are not redistributed.
 
 ## Load the checked bundle

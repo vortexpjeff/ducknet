@@ -16,9 +16,9 @@ tags:
 
 The Vortex Project builds non-invasive, edge-first bioacoustic monitoring tools for animal sanctuaries, shelters, homesteads, and companion-pet environments — not industrial or factory-farm setups. All models run locally on Raspberry Pi 4 hardware as human-in-the-loop review aids over frozen Google Perch 2.0 embeddings.
 
-A provenance-locked binary `duck_vocalization_present` specialist head over frozen 1,536-dimensional Google Perch 2 embeddings. This is an **offline research prototype**, not a deployed field model.
+A provenance-locked binary `duck_vocalization_present` specialist head over frozen 1,536-dimensional Google Perch 2 embeddings. This is an **active field probe** since 2026-12-28, deployed in the multi-head field listener alongside PigNet V4. It remains an uncalibrated research prototype, not a field-validated model.
 
-> **Status: public noncommercial research prototype; not deployed, not field-validated, and not a calibrated probability model.** There are **no explicit local negatives** for this lane yet, so local specificity is unmeasured. A threshold crossing is a candidate-ranking signal for human review only; it is not an occurrence, abundance, welfare, health, emotion, behavior, or identity claim.
+> **Status: active noncommercial research field probe since 2026-12-28; not field-validated and not a calibrated probability model.** There are **no explicit local negatives** for this lane yet, so local specificity is unmeasured. A threshold crossing is a candidate-ranking signal for human review only; it is not an occurrence, abundance, welfare, health, emotion, behavior, or identity claim.
 
 This repository publishes a safe JSON/NPZ research bundle, sanitized training and evaluation summaries, a dataset-level citation ledger, and checksum inventories. It contains no source audio, exact private training manifest rows, coordinates, private observation locations, uploader identities, credentials, private paths, or pickled model objects. The exact private training manifest and source joblib remain in private custody.
 
@@ -44,11 +44,11 @@ The logical dataset hash covers exact training-window identities, source familie
 | Input to DuckNet | one 1,536-dimensional Perch 2 embedding |
 | Output | uncalibrated ranking score for `duck_vocalization_present` |
 | Research threshold | `0.63` |
-| Deployed field threshold | **none — research prototype only** |
+| Deployed field threshold | **0.63** (active field probe since 2026-12-28; validation-selected, not calibrated) |
 | Serialization | checked JSON metadata plus NPZ numeric arrays (`allow_pickle=False`) |
 | Perch model-tree SHA-256 | `3fb2d54b3e34534f1130052b25737e54bbb5ebfd340ec040d4510772b64c81ff` |
 
-The Perch weights are not included. This head cannot score raw waveforms by itself. The research threshold was selected by maximum binary F1 on the validation partition only; it is not a calibrated probability and not a field operating point. No threshold was selected on the test partition.
+The Perch weights are not included. This head cannot score raw waveforms by itself. The threshold was selected by maximum binary F1 on the validation partition only; it is not a calibrated probability. It is now the event threshold for the deployed review-routing probe; it remains provisional and not calibrated on a prospective field block. No threshold was selected on the test partition.
 
 ## Training sources
 
@@ -114,7 +114,7 @@ Lane-specific local validation detail: **5/6 (83.3%)**. Treat these as small pro
 | ESC-50 negative test | 0 | 289 | 0.0000 false-positive rate |
 | FSD50K negative test | 1 | 125 | 0.0080 false-positive rate |
 
-Public-negative false-positive rates are measured against source labels and are not local field absence rates. Local specificity is **not measured** in this prototype.
+Public-negative false-positive rates are measured against source labels and are not local field absence rates. Local specificity is **not measured** for this prototype.
 
 ## What this model is
 
@@ -126,8 +126,8 @@ Public-negative false-positive rates are measured against source labels and are 
 
 - Not a calibrated probability or a prevalence-adjusted detector.
 - Not evidence of duck presence, absence, abundance, welfare, health, emotion, valence, behavior, identity, age, sex, or breed.
-- Not a species classifier and not a deployment-ready field model.
-- Not deployed in the field listener, archive, or Review Desk, and not validated across seasons, recorders, or sites.
+- Not a species classifier and not a calibrated or field-validated model.
+- Deployed in the field listener alongside PigNet V4 for review routing since 2026-12-28, but not validated across seasons, recorders, or sites.
 - Not trained to predict source-study context, valence, or welfare labels; those fields are provenance only.
 
 ## Known limits
@@ -192,7 +192,7 @@ Machine-readable roles, rights lanes, DOIs, URLs, and row counts are in `release
 
 ## Suggested citation
 
-The Vortex Project (2026). *DuckNet Research (0.1.0) — Perch 2: an offline multi-taxa bioacoustics research prototype* [Model]. Hugging Face. https://huggingface.co/TheVortexProject/ducknet-research-0.1.0-perch2
+The Vortex Project (2026). *DuckNet Research (0.1.0) — Perch 2: a field-deployed multi-taxa bioacoustics research prototype* [Model]. Hugging Face. https://huggingface.co/TheVortexProject/ducknet-research-0.1.0-perch2
 
 ## Source
 
@@ -200,4 +200,4 @@ The Vortex Project (2026). *DuckNet Research (0.1.0) — Perch 2: an offline mul
 - Public model mirror: https://huggingface.co/TheVortexProject/ducknet-research-0.1.0-perch2
 - Training code repository: https://github.com/vortexpjeff/insectnet
 
-This release has no continuous field activation telemetry because it is not deployed. The raw field archive, review ledger, sensor configuration, and exact local manifests are intentionally not published.
+Continuous field activation telemetry for this deployment has not yet been published. The raw field archive, review ledger, sensor configuration, and exact local manifests are intentionally not published.
